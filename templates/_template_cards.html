@@ -1,0 +1,9 @@
+<div class="cards three">
+    {% for name, description in [('classic','Timeless, clean and easy to read.'), ('modern','A bold heading and fresh, modern details.'), ('professional','A structured two-column layout for technical roles.')] %}
+    <article class="card template-card">
+        <div class="template-thumb" data-sample="{{ name }}"></div>
+        <h3>{{ name|capitalize }}</h3><p>{{ description }}</p>
+        <a class="btn secondary full" href="{{ url_for('new_resume', template=name) }}">Use this template</a>
+    </article>
+    {% endfor %}
+</div>

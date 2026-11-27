@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="wrap section narrow"><p class="eyebrow">ABOUT THE PROJECT</p><h1 class="page-title">A simpler way to build a resume.</h1><p class="lead">ResumeCraft is a BCA third-semester minor project designed for students and freshers.</p><article class="card"><h2>Why ResumeCraft?</h2><p>Formatting a resume manually can take time. ResumeCraft separates the information from its design, so you can focus on your qualifications and experience.</p><h2>How it works</h2><p>Create an account, choose a template, enter your details, save your resume and use your browser to export it as a PDF.</p><h2>Built with</h2><p>HTML, CSS, JavaScript, Python, Flask, Jinja2 and SQLite. No paid APIs or external services.</p><a class="btn" href="{{ url_for('new_resume') }}">Create a resume</a></article></section>
+{% endblock %}

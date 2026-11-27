@@ -1,0 +1,50 @@
+/* Resume designs are independent of the surrounding website. */
+.resume-paper {
+    --accent: #244e91;
+    --cv-size: 12pt;
+    width: 100%; max-width: 210mm; min-height: 275mm;
+    margin: 0 auto; padding: 8%; background: white; color: #202630;
+    font: var(--cv-size)/1.42 Arial, sans-serif;
+    overflow-wrap: anywhere; box-shadow: 0 2px 9px #17243b18;
+}
+.resume-paper h1 { font-size: 2em; letter-spacing: -.03em; margin: 0 0 .25em; }
+.resume-paper h2 { font-size: 1.08em; margin: 0 0 .45em; color: var(--accent); border-bottom: 1px solid var(--accent); padding-bottom: .2em; }
+.resume-paper h3 { font-size: 1em; margin: 0 0 .1em; }
+.resume-paper p { font-size: 1em; color: inherit; margin: 0 0 .35em; white-space: pre-line; }
+.cv-header { margin-bottom: 1.25em; }
+.cv-contact, .resume-paper .cv-meta { font-size: .88em; color: #4f5865; }
+.cv-section { margin-bottom: .95em; }
+.cv-entry { margin-bottom: .6em; }
+.classic .cv-header { text-align: center; color: #202630; border-bottom: 2px solid #202630; padding-bottom: .6em; }
+.classic h2 { text-transform: uppercase; letter-spacing: .04em; }
+.modern .cv-header { background: var(--accent); color: white; padding: 1.15em; margin-bottom: 1.4em; }
+.modern .cv-contact { color: white; }
+.modern h2 { border-bottom: 0; border-left: 4px solid var(--accent); padding-left: .5em; }
+.professional .cv-header { border-bottom: 4px solid var(--accent); padding-bottom: .7em; }
+.professional .cv-header h1 { color: var(--accent); }
+.professional .cv-body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 1em; }
+.professional .cv-body:has(.cv-primary:only-child) { grid-template-columns: 1fr; }
+.professional .cv-side { background: #eef2f7; padding: .7em; align-self: start; }
+.professional h2 { border-bottom: 0; }
+/* Thumbnails display actual resume content at a smaller scale. */
+.sample-paper .resume-paper { min-height: 100%; font-size: 10px; padding: 7%; }
+.template-thumb .resume-paper { min-height: 100%; font-size: 6.8px; padding: 7%; }
+@media screen and (max-width: 580px) {
+    #resume-preview { font-size: calc(var(--cv-size) * .78); min-height: 420px; padding: 5%; }
+}
+/* Browser Save as PDF: only the resume is visible, in natural page flow. */
+@page { size: A4; margin: 15mm; }
+@media print {
+    body { background: white; }
+    .site-header, .site-footer, .notices, .editor-heading, .editor-form,
+    .preview-label, .preview-note, .preview-page > .section-heading { display: none !important; }
+    main, .editor-shell, .editor-grid, .preview-panel, .paper-frame, .preview-page {
+        display: block !important; position: static; width: auto; max-width: none;
+        max-height: none; margin: 0; padding: 0; border: 0; overflow: visible; background: white;
+    }
+    #resume-preview { width: 100%; max-width: none; min-height: 0; padding: 0; margin: 0; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .resume-paper h2, .resume-paper h3 { break-after: avoid; }
+    .cv-entry { break-inside: avoid; }
+    .cv-header { break-inside: avoid; }
+    .professional .cv-side { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="wrap section">
+    <div class="section-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1 class="page-title">Welcome, {{ session['name'] }}.</h1><p class="muted">Create and manage your resumes.</p></div><a class="btn" href="{{ url_for('new_resume') }}">+ Create new resume</a></div>
+    <div class="section-heading"><h2>My resumes <span class="count">{{ resumes|length }}</span></h2></div>
+    {% if resumes %}<div class="cards three">
+        {% for resume in resumes %}<article class="card saved-card">
+            <div class="file-icon" aria-hidden="true">▤</div><p class="eyebrow">{{ resume['template'] }} template</p><h3>{{ resume['title'] }}</h3><p class="muted">Updated {{ resume['updated_at'] }} UTC</p>
+            <div class="actions"><a class="btn small" href="{{ url_for('edit_resume', resume_id=resume['id']) }}">Edit</a><a class="btn small secondary" href="{{ url_for('preview', resume_id=resume['id']) }}">View</a>
+            <form method="post" action="{{ url_for('delete_resume', resume_id=resume['id']) }}" data-confirm="Delete this resume permanently?"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn small danger">Delete</button></form></div>
+        </article>{% endfor %}
+    </div>{% else %}<article class="card empty"><div class="file-icon">▤</div><h2>No resumes yet</h2><p>Make your first resume and it will appear here.</p><a class="btn" href="{{ url_for('new_resume') }}">Create my first resume</a></article>{% endif %}
+</section>
+{% endblock %}

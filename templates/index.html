@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero wrap">
+    <div>
+        <p class="eyebrow">YOUR CAREER STARTS HERE</p>
+        <h1>Create your professional resume in minutes<span class="brand-dot">.</span></h1>
+        <p class="lead">Turn your skills, education and projects into a polished resume. No design experience needed.</p>
+        <div class="actions"><a class="btn" href="{{ url_for('new_resume') }}">Create my resume →</a><a class="btn secondary" href="{{ url_for('gallery') }}">Explore templates</a></div>
+        <p class="muted hero-note">Free to use · No paid services · Easy PDF export</p>
+    </div>
+    <div class="hero-art"><div class="preview-label">RESUME PREVIEW <span>● Ready to customize</span></div><div class="sample-paper" data-sample="modern"></div></div>
+</section>
+<section class="wrap section">
+    <p class="eyebrow">SIMPLE BY DESIGN</p><h2>Everything you need to get started.</h2>
+    <div class="cards three">
+        <article class="card"><span class="feature-number">01</span><h3>Fill in your details</h3><p>Add your education, skills and projects using an easy form.</p></article>
+        <article class="card"><span class="feature-number">02</span><h3>Make it yours</h3><p>Pick a template, adjust the colour and see your resume update live.</p></article>
+        <article class="card"><span class="feature-number">03</span><h3>Save and share</h3><p>Keep your resumes in your account and export a PDF when ready.</p></article>
+    </div>
+</section>
+<section class="wrap section"><div class="section-heading"><div><p class="eyebrow">FIND YOUR STYLE</p><h2>Three designs. Your story.</h2></div><a href="{{ url_for('gallery') }}" class="text-link">View all templates →</a></div>
+    {% include '_template_cards.html' %}
+</section>
+{% endblock %}

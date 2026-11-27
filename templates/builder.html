@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Resume editor{% endblock %}
+{% block content %}
+<div class="editor-shell">
+    <div class="editor-heading"><div><a class="text-link" href="{{ url_for('dashboard') }}">← Dashboard</a><h1 class="page-title">Resume editor</h1></div><div class="actions"><button type="button" class="btn secondary" id="sample-button">Load sample data</button><button type="button" class="btn secondary print-button">Download PDF</button><button type="submit" form="resume-form" class="btn">Save resume</button></div></div>
+    <div class="editor-grid">
+        <form id="resume-form" method="post" class="editor-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="resume_data" id="resume-data">
+            <section class="card form-section"><h2>Resume settings</h2>
+                <label>Resume title<input name="title" maxlength="100" required value="{{ resume['title'] }}"></label>
+                <div class="field-grid"><label>Template<select name="template" id="template">{% for item in ['classic','modern','professional'] %}<option value="{{ item }}" {% if resume['template'] == item %}selected{% endif %}>{{ item|capitalize }}</option>{% endfor %}</select></label>
+                <label>Heading colour<input type="color" name="color" id="color" value="{{ resume['color'] }}"></label>
+                <label>Font size (pt)<select name="font_size" id="font-size">{% for n in range(10, 15) %}<option value="{{ n }}" {% if resume['font_size'] == n %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label></div>
+            </section>
+            <section class="card form-section"><h2>01 · Personal information</h2><div class="field-grid">
+                {% for key, label in [('name','Full name'),('email','Email'),('phone','Phone'),('location','Location'),('linkedin','LinkedIn profile'),('github','GitHub profile')] %}<label>{{ label }}<input data-field="{{ key }}" maxlength="3000" {% if key == 'email' %}type="email"{% endif %}></label>{% endfor %}
+            </div></section>
+            <section class="card form-section"><h2>02 · Career objective</h2><label>Introduce yourself<textarea data-field="objective" rows="4" maxlength="3000" placeholder="Write a short career objective..."></textarea></label></section>
+            <section class="card form-section"><h2>03 · Education</h2><div id="education-rows"></div><button type="button" class="btn small secondary add-row" data-group="education">+ Add education</button></section>
+            <section class="card form-section"><h2>04 · Skills</h2><label>Technical skills<textarea data-field="technical" rows="2" maxlength="3000" placeholder="Python, HTML, SQL"></textarea></label><label>Soft skills<textarea data-field="soft" rows="2" maxlength="3000" placeholder="Teamwork, Communication"></textarea></label><small>Separate skills with commas.</small></section>
+            <section class="card form-section"><h2>05 · Projects</h2><div id="projects-rows"></div><button type="button" class="btn small secondary add-row" data-group="projects">+ Add project</button></section>
+            <section class="card form-section"><h2>06 · Work experience <small>Optional</small></h2><div id="experience-rows"></div><button type="button" class="btn small secondary add-row" data-group="experience">+ Add experience</button></section>
+            <section class="card form-section"><h2>07 · Certifications</h2><div id="certifications-rows"></div><button type="button" class="btn small secondary add-row" data-group="certifications">+ Add certification</button></section>
+            <section class="card form-section"><h2>08 · Languages</h2><label>Languages known<input data-field="languages" maxlength="3000" placeholder="English, Hindi"></label></section>
+            <button class="btn full">Save resume</button>
+            <noscript><p>Enable JavaScript to edit and save your resume.</p></noscript>
+        </form>
+        <aside class="preview-panel"><div class="preview-label">LIVE PREVIEW <span>A4 layout</span></div><div class="paper-frame"><article id="resume-preview" class="resume-paper"></article></div><p class="muted preview-note">PDF export uses your browser’s Save as PDF option.</p></aside>
+    </div>
+</div>
+<script type="application/json" id="initial-data">{{ data|tojson }}</script>
+{% endblock %}
